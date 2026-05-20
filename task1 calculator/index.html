@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculator</title>
+
+  <!-- Google Fonts: display + mono pairing -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>/* __INJECT_CSS__ */</style>
+</head>
+
+<body>
+  <!-- ═══════════════════════════════════════════
+       CALCULATOR WRAPPER
+  ════════════════════════════════════════════ -->
+  <div class="app-wrapper">
+
+    <!-- Top bar: title + dark-mode toggle -->
+    <header class="top-bar">
+      <span class="app-title">CALC</span>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <span class="toggle-icon" id="toggleIcon">☀️</span>
+      </button>
+    </header>
+
+    <!-- ── Calculator card ─────────────────── -->
+    <div class="calculator" role="application" aria-label="Calculator">
+
+      <!-- Display -->
+      <div class="display-wrapper">
+        <!-- Expression line (shows ongoing expression) -->
+        <div class="expression" id="expression" aria-live="polite"></div>
+        <!-- Main number display -->
+        <div class="display"     id="display"    aria-live="assertive">0</div>
+      </div>
+
+      <!-- ── Button grid ──────────────────────
+           Row layout:
+             C    ←    %    ÷
+             7    8    9    ×
+             4    5    6    −
+             1    2    3    +
+             ±    0    .    =
+      ─────────────────────────────────────── -->
+      <div class="button-grid">
+
+        <!-- Row 1 -->
+        <button class="btn btn-fn"  data-action="clear"     >C</button>
+        <button class="btn btn-fn"  data-action="backspace"  >⌫</button>
+        <button class="btn btn-op"  data-action="percent"    >%</button>
+        <button class="btn btn-op"  data-action="operator" data-value="/">÷</button>
+
+        <!-- Row 2 -->
+        <button class="btn btn-num" data-action="digit"    data-value="7">7</button>
+        <button class="btn btn-num" data-action="digit"    data-value="8">8</button>
+        <button class="btn btn-num" data-action="digit"    data-value="9">9</button>
+        <button class="btn btn-op"  data-action="operator" data-value="*">×</button>
+
+        <!-- Row 3 -->
+        <button class="btn btn-num" data-action="digit"    data-value="4">4</button>
+        <button class="btn btn-num" data-action="digit"    data-value="5">5</button>
+        <button class="btn btn-num" data-action="digit"    data-value="6">6</button>
+        <button class="btn btn-op"  data-action="operator" data-value="-">−</button>
+
+        <!-- Row 4 -->
+        <button class="btn btn-num" data-action="digit"    data-value="1">1</button>
+        <button class="btn btn-num" data-action="digit"    data-value="2">2</button>
+        <button class="btn btn-num" data-action="digit"    data-value="3">3</button>
+        <button class="btn btn-op"  data-action="operator" data-value="+">+</button>
+
+        <!-- Row 5 -->
+        <button class="btn btn-fn"  data-action="negate"            >±</button>
+        <button class="btn btn-num" data-action="digit" data-value="0">0</button>
+        <button class="btn btn-num" data-action="decimal"            >.</button>
+        <button class="btn btn-eq"  data-action="equals"             >=</button>
+
+      </div><!-- /.button-grid -->
+    </div><!-- /.calculator -->
+
+    <!-- ── History panel ───────────────────── -->
+    <div class="history-panel" id="historyPanel">
+      <div class="history-header">
+        <span>History</span>
+        <button class="clear-history-btn" id="clearHistory">Clear</button>
+      </div>
+      <ul class="history-list" id="historyList">
+        <li class="history-empty">No calculations yet.</li>
+      </ul>
+    </div>
+
+  </div><!-- /.app-wrapper -->
+
+  <!-- Tiny audio context for click sounds -->
+  <script>// __INJECT_JS__</script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<!--
+  IMAGE GALLERY - index.html
+  Embedded in Streamlit via components.html()
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Gallery</title>
+
+  <!-- Link to our stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ╔══════════════════════════════════════╗
+       ║        MAIN GALLERY WRAPPER          ║
+       ╚══════════════════════════════════════╝ -->
+  <div class="gallery-wrapper">
+
+    <!-- ── HEADER ── -->
+    <div class="gallery-header">
+      <h1>Photo <span>Gallery</span></h1>
+
+      <!-- Dark Mode Toggle Button -->
+      <button class="dark-toggle" id="dark-toggle" aria-label="Toggle dark mode">
+        <span class="toggle-icon" id="toggle-icon">🌙</span>
+        <span id="toggle-label">Dark Mode</span>
+      </button>
+    </div>
+
+    <!-- ── FILTER BAR ── -->
+    <!-- Each button has data-filter matching image categories -->
+    <div class="filter-bar" role="group" aria-label="Filter by category">
+      <button class="filter-btn active" data-filter="all">🌐 All</button>
+      <button class="filter-btn" data-filter="nature">🌿 Nature</button>
+      <button class="filter-btn" data-filter="animals">🦁 Animals</button>
+      <button class="filter-btn" data-filter="cars">🚗 Cars</button>
+      <button class="filter-btn" data-filter="cities">🏙️ Cities</button>
+    </div>
+
+    <!-- ── IMAGE COUNT META ── -->
+    <p class="gallery-meta" id="gallery-meta">Loading images…</p>
+
+    <!-- ── GRID (cards injected here by script.js) ── -->
+    <div class="gallery-grid" id="gallery-grid" role="list"></div>
+
+    <!-- ── EMPTY STATE (shown when filter returns 0 results) ── -->
+    <div class="empty-state" id="empty-state">
+      <div class="icon">🔍</div>
+      <p>No images found in this category.</p>
+    </div>
+  </div>
+
+  <!-- ╔══════════════════════════════════════╗
+       ║         LIGHTBOX / FULLSCREEN        ║
+       ╚══════════════════════════════════════╝ -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <div class="lightbox-content">
+
+      <!-- Close button (top-right corner) -->
+      <button class="lightbox-close" id="lb-close" aria-label="Close">✕</button>
+
+      <!-- Previous image button -->
+      <button class="nav-btn nav-prev" id="lb-prev" aria-label="Previous image">&#8592;</button>
+
+      <!-- The main image -->
+      <div class="lightbox-img-wrap">
+        <img id="lb-img" src="" alt="" />
+      </div>
+
+      <!-- Next image button -->
+      <button class="nav-btn nav-next" id="lb-next" aria-label="Next image">&#8594;</button>
+
+      <!-- Caption and counter -->
+      <div class="lightbox-caption">
+        <h3 id="lb-title"></h3>
+        <p  id="lb-desc"></p>
+        <p  class="lightbox-counter" id="lb-counter"></p>
+      </div>
+    </div>
+
+    <!-- Keyboard hint at bottom of screen -->
+    <div class="keyboard-hint">
+      ← → to navigate &nbsp;|&nbsp; ESC to close
+    </div>
+  </div>
+
+  <!-- Link to our JavaScript file (must be AFTER the HTML elements) -->
+  <script src="script.js"></script>
+</body>
+</html>
